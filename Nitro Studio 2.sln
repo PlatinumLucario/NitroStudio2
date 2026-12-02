@@ -15,7 +15,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GotaSequenceLib", "GotaSequ
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NitroFileLoader", "NitroFileLoader\NitroFileLoader.csproj", "{A1B98CAC-1149-42F0-9925-C0E75F6CF5EE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NitroStudio2X.Core", "NitroStudio2X.Core\NitroStudio2X.Core.csproj", "{BA35039D-FBBD-425D-9A93-B08203917CD9}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nitro Studio 2X - Core", "Nitro Studio 2X - Core\Nitro Studio 2X - Core.csproj", "{BA35039D-FBBD-425D-9A93-B08203917CD9}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GotaSoundIO", "GotaSoundIO\GotaSoundIO.csproj", "{90201A61-6D21-13D1-358D-F9789FB1FDB1}"
 EndProject
