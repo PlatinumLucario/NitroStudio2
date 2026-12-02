@@ -53,7 +53,7 @@
     <ProjectReference Include="..\GotaSoundBank\GotaSoundBank.csproj" />
     <ProjectReference Include="..\GotaSoundIO\GotaSoundIO.csproj" />
     <ProjectReference Include="..\NitroFileLoader\NitroFileLoader.csproj" />
-    <ProjectReference Include="..\NitroStudio2X.Core\NitroStudio2X.Core.csproj" />
+    <ProjectReference Include="..\Nitro Studio 2X - Core\Nitro Studio 2X - Core.csproj" />
   </ItemGroup>
 
 </Project>
