@@ -251,7 +251,7 @@ namespace NitroFileLoader {
                     r.Layer = 1;
                     r.NoTruncation = true;
                     r.RootNote = (byte)n.BaseNote;
-                    
+                    r.Loops = false;
 
                     //Wave data.
                     int wavInd = 0;
@@ -266,6 +266,7 @@ namespace NitroFileLoader {
                                 if (!waveMap.ContainsKey(key)) {
                                     RiffWave pcm = new RiffWave();
                                     pcm.FromOtherStreamFile(b.WaveArchives[n.WarId].File.Waves[n.WaveId]);
+                                    r.Loops = b.WaveArchives[n.WarId].File.Waves[n.WaveId].Loops;
                                     waveMap.Add(key, pcm);
                                     d.Waves.Add(pcm);
                                 }
@@ -296,7 +297,7 @@ namespace NitroFileLoader {
 
                     //Set wave data.
                     r.WaveId = (uint)wavInd;
-                    r.Loops = d.Waves[wavInd].Loops;
+                    // r.Loops = d.Waves[wavInd].Loops;
                     Debug.WriteLine("Wave: " + wavInd);
                     if (r.Loops) {
                         r.LoopStart = d.Waves[wavInd].LoopStart;
