@@ -16,6 +16,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using NitroStudio2X.Core;
 using static GotaSequenceLib.Playback.Player;
+using Timer = System.Windows.Forms.Timer;
 
 namespace NitroStudio2.Dialogs.Editors
 {

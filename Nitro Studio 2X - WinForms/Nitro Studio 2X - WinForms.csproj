@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks></TargetFrameworks>
+	<ImplicitUsings>enable</ImplicitUsings>
     <OutputType>WinExe</OutputType>
     <RootNamespace>NitroStudio2</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>

@@ -22,132 +22,138 @@
         /// Required method for Designer support - do not modify
         /// the contents of this method with the code editor.
         /// </summary>
-        private void InitializeComponent() {
+        private void InitializeComponent()
+        {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SequenceRecorder));
-            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
-            this.loopsBox = new System.Windows.Forms.NumericUpDown();
-            this.fadeBox = new System.Windows.Forms.CheckBox();
-            this.exportButton = new System.Windows.Forms.Button();
-            this.progressBar1 = new System.Windows.Forms.ProgressBar();
-            this.lbUpdate = new System.Windows.Forms.Label();
-            this.tableLayoutPanel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.loopsBox)).BeginInit();
-            this.SuspendLayout();
+            tableLayoutPanel1 = new TableLayoutPanel();
+            label2 = new Label();
+            label1 = new Label();
+            loopsBox = new NumericUpDown();
+            fadeBox = new CheckBox();
+            exportButton = new Button();
+            progressBar1 = new ProgressBar();
+            lbUpdate = new Label();
+            tableLayoutPanel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)loopsBox).BeginInit();
+            SuspendLayout();
             // 
             // tableLayoutPanel1
             // 
-            this.tableLayoutPanel1.ColumnCount = 2;
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 70F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30F));
-            this.tableLayoutPanel1.Controls.Add(this.label2, 1, 0);
-            this.tableLayoutPanel1.Controls.Add(this.label1, 0, 0);
-            this.tableLayoutPanel1.Controls.Add(this.loopsBox, 0, 1);
-            this.tableLayoutPanel1.Controls.Add(this.fadeBox, 1, 1);
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(8, 12);
-            this.tableLayoutPanel1.Name = "tableLayoutPanel1";
-            this.tableLayoutPanel1.RowCount = 3;
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 40F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 60F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(301, 48);
-            this.tableLayoutPanel1.TabIndex = 0;
+            tableLayoutPanel1.ColumnCount = 2;
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 70F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30F));
+            tableLayoutPanel1.Controls.Add(label2, 1, 0);
+            tableLayoutPanel1.Controls.Add(label1, 0, 0);
+            tableLayoutPanel1.Controls.Add(loopsBox, 0, 1);
+            tableLayoutPanel1.Controls.Add(fadeBox, 1, 1);
+            tableLayoutPanel1.Location = new Point(9, 14);
+            tableLayoutPanel1.Margin = new Padding(4, 3, 4, 3);
+            tableLayoutPanel1.Name = "tableLayoutPanel1";
+            tableLayoutPanel1.RowCount = 3;
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 40F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 60F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 23F));
+            tableLayoutPanel1.Size = new Size(351, 55);
+            tableLayoutPanel1.TabIndex = 0;
             // 
             // label2
             // 
-            this.label2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label2.Location = new System.Drawing.Point(213, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(85, 11);
-            this.label2.TabIndex = 1;
-            this.label2.Text = "Fade Out:";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            label2.Dock = DockStyle.Fill;
+            label2.Location = new Point(249, 0);
+            label2.Margin = new Padding(4, 0, 4, 0);
+            label2.Name = "label2";
+            label2.Size = new Size(98, 12);
+            label2.TabIndex = 1;
+            label2.Text = "Fade Out:";
+            label2.TextAlign = ContentAlignment.BottomCenter;
             // 
             // label1
             // 
-            this.label1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label1.Location = new System.Drawing.Point(3, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(204, 11);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Number Of Loops:";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            label1.Dock = DockStyle.Fill;
+            label1.Location = new Point(4, 0);
+            label1.Margin = new Padding(4, 0, 4, 0);
+            label1.Name = "label1";
+            label1.Size = new Size(237, 12);
+            label1.TabIndex = 0;
+            label1.Text = "Number Of Loops:";
+            label1.TextAlign = ContentAlignment.BottomCenter;
             // 
             // loopsBox
             // 
-            this.loopsBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.loopsBox.Location = new System.Drawing.Point(3, 14);
-            this.loopsBox.Name = "loopsBox";
-            this.loopsBox.Size = new System.Drawing.Size(204, 20);
-            this.loopsBox.TabIndex = 2;
-            this.loopsBox.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
+            loopsBox.Dock = DockStyle.Fill;
+            loopsBox.Location = new Point(4, 15);
+            loopsBox.Margin = new Padding(4, 3, 4, 3);
+            loopsBox.Name = "loopsBox";
+            loopsBox.Size = new Size(237, 23);
+            loopsBox.TabIndex = 2;
+            loopsBox.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // fadeBox
             // 
-            this.fadeBox.CheckAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.fadeBox.Checked = true;
-            this.fadeBox.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.fadeBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.fadeBox.Location = new System.Drawing.Point(213, 14);
-            this.fadeBox.Name = "fadeBox";
-            this.fadeBox.Size = new System.Drawing.Size(85, 10);
-            this.fadeBox.TabIndex = 3;
-            this.fadeBox.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.fadeBox.UseVisualStyleBackColor = true;
+            fadeBox.CheckAlign = ContentAlignment.MiddleCenter;
+            fadeBox.Checked = true;
+            fadeBox.CheckState = CheckState.Checked;
+            fadeBox.Dock = DockStyle.Fill;
+            fadeBox.Location = new Point(249, 15);
+            fadeBox.Margin = new Padding(4, 3, 4, 3);
+            fadeBox.Name = "fadeBox";
+            fadeBox.Size = new Size(98, 13);
+            fadeBox.TabIndex = 3;
+            fadeBox.TextAlign = ContentAlignment.MiddleCenter;
+            fadeBox.UseVisualStyleBackColor = true;
             // 
             // exportButton
             // 
-            this.exportButton.Location = new System.Drawing.Point(8, 65);
-            this.exportButton.Name = "exportButton";
-            this.exportButton.Size = new System.Drawing.Size(301, 23);
-            this.exportButton.TabIndex = 1;
-            this.exportButton.Text = "Export";
-            this.exportButton.UseVisualStyleBackColor = true;
-            this.exportButton.Click += new System.EventHandler(this.exportButton_Click);
+            exportButton.Location = new Point(9, 75);
+            exportButton.Margin = new Padding(4, 3, 4, 3);
+            exportButton.Name = "exportButton";
+            exportButton.Size = new Size(351, 27);
+            exportButton.TabIndex = 1;
+            exportButton.Text = "Export";
+            exportButton.UseVisualStyleBackColor = true;
+            exportButton.Click += exportButton_Click;
             // 
             // progressBar1
             // 
-            this.progressBar1.Location = new System.Drawing.Point(8, 65);
-            this.progressBar1.Name = "progressBar1";
-            this.progressBar1.Size = new System.Drawing.Size(301, 23);
-            this.progressBar1.TabIndex = 2;
+            progressBar1.Location = new Point(9, 75);
+            progressBar1.Margin = new Padding(4, 3, 4, 3);
+            progressBar1.Name = "progressBar1";
+            progressBar1.Size = new Size(351, 27);
+            progressBar1.TabIndex = 2;
             // 
             // lbUpdate
             // 
-            this.lbUpdate.AutoSize = true;
-            this.lbUpdate.Location = new System.Drawing.Point(8, 49);
-            this.lbUpdate.Name = "lbUpdate";
-            this.lbUpdate.Size = new System.Drawing.Size(35, 13);
-            this.lbUpdate.TabIndex = 4;
-            this.lbUpdate.Text = "label3";
+            lbUpdate.AutoSize = true;
+            lbUpdate.Location = new Point(9, 57);
+            lbUpdate.Margin = new Padding(4, 0, 4, 0);
+            lbUpdate.Name = "lbUpdate";
+            lbUpdate.Size = new Size(38, 15);
+            lbUpdate.TabIndex = 4;
+            lbUpdate.Text = "label3";
             // 
             // SequenceRecorder
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.ClientSize = new System.Drawing.Size(315, 97);
-            this.Controls.Add(this.progressBar1);
-            this.Controls.Add(this.exportButton);
-            this.Controls.Add(this.tableLayoutPanel1);
-            this.Controls.Add(this.lbUpdate);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.MaximizeBox = false;
-            this.MinimizeBox = false;
-            this.Name = "SequenceRecorder";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Sequence Recorder";
-            this.Load += new System.EventHandler(this.SequenceRecorder_Load);
-            this.tableLayoutPanel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.loopsBox)).EndInit();
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = SystemColors.ActiveCaption;
+            ClientSize = new Size(368, 112);
+            Controls.Add(progressBar1);
+            Controls.Add(exportButton);
+            Controls.Add(tableLayoutPanel1);
+            Controls.Add(lbUpdate);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            Icon = (Icon)resources.GetObject("$this.Icon");
+            Margin = new Padding(4, 3, 4, 3);
+            MaximizeBox = false;
+            MinimizeBox = false;
+            Name = "SequenceRecorder";
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Sequence Recorder";
+            Load += SequenceRecorder_Load;
+            tableLayoutPanel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)loopsBox).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
 
         }
 

@@ -14,6 +14,8 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+using Timer = System.Windows.Forms.Timer;
+using Region = GotaSoundBank.DLS.Region;
 
 namespace NitroStudio2.Dialogs.Editors
 {
