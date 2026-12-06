@@ -66,6 +66,7 @@ namespace NitroStudio2X.Core
             { "outputWaveDevice", ConfigurationDefaults.GetDefaultWaveDevice()},
             { "viewHeap", "hex"},
             { "showVirtualPiano", "true" },
+            { "pcmImportFormat", "adpcm" },
 
         };
 

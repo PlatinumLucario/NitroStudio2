@@ -46,6 +46,7 @@ namespace NitroStudio2
             btnOk.Enabled = true;
             Global.c.Settings["importTool"] = comboImport.Text.Replace(" ", "");
             Global.c.Settings["exportTool"] = comboExport.Text.Replace(" ", "");
+            Global.c.Settings["pcmImportFormat"] = comboEncoding.Text.Replace("IMA-", "").ToLower();
             Global.c.Settings["writeNames"] = writeNames.Checked.ToString();
 
             Global.c.Settings["inputMidiDevice"] = cbMidiInput.SelectedIndex.ToString();
@@ -110,6 +111,22 @@ namespace NitroStudio2
                 case "NintendoTools":
                     comboImport.SelectedText = "Nintendo Tools";
                     comboImport.Text = "Nintendo Tools";
+                    break;
+            }
+
+            switch (config.Settings["pcmImportFormat"])
+            {
+                case "pcm8":
+                    comboEncoding.SelectedText = "PCM8";
+                    comboEncoding.Text = "PCM8";
+                    break;
+                case "pcm16":
+                    comboEncoding.SelectedText = "PCM16";
+                    comboEncoding.Text = "PCM16";
+                    break;
+                case "adpcm":
+                    comboEncoding.SelectedText = "IMA-ADPCM";
+                    comboEncoding.Text = "IMA-ADPCM";
                     break;
             }
 
@@ -187,6 +204,12 @@ namespace NitroStudio2
         }
 
         private void virtualPiano_CheckedChanged(object sender, EventArgs e)
+        {
+            btnOk.Enabled = false;
+            btnApply.Enabled = true;
+        }
+
+        private void comboEncoding_SelectedIndexChanged(object sender, EventArgs e)
         {
             btnOk.Enabled = false;
             btnApply.Enabled = true;

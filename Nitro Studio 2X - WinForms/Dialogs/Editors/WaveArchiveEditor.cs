@@ -259,8 +259,21 @@ namespace NitroStudio2.Dialogs.Editors {
                 Wave w = new Wave();
                 switch (Path.GetExtension(o.FileName)) {
                     case ".wav":
+                        Type encoding = typeof(ImaAdpcm);
+                        switch(Config.Settings["pcmImportFormat"])
+                        {
+                            case "adpcm":
+                                encoding = typeof(ImaAdpcm);
+                                break;
+                            case "pcm8":
+                                encoding = typeof(PCM8Signed);
+                                break;
+                            case "pcm16":
+                                encoding = typeof(PCM16);
+                                break;
+                        }
                         RiffWave r = new RiffWave(o.FileName);
-                        w.FromOtherStreamFile(r);
+                        w.FromOtherStreamFile(r, encoding);
                         break;
                     case ".swav":
                         w.Read(o.FileName);
