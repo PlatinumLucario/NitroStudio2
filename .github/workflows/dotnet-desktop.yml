@@ -59,13 +59,13 @@ jobs:
       Solution_Name: Nitro Studio 2.sln                        # Replace with your solution name, i.e. MyWpfApp.sln.
       ProjectOutputPath: Nitro Studio 2X - WinForms\bin\Debug\net9.0-windows
       Test_Project_Path: Nitro Studio 2X - WinForms\Nitro Studio 2X - WinForms.csproj                 # Replace with the path to your test project, i.e. MyWpfApp.Tests\MyWpfApp.Tests.csproj.
-      EtoTest_Project_Path: Nitro Studio 2X - WinForms\Nitro Studio 2X - Eto.csproj                 # Replace with the path to your test project, i.e. MyWpfApp.Tests\MyWpfApp.Tests.csproj.
-      Wap_Project_Directory: NitroStudio2X.Package    # Replace with the Wap project directory relative to the solution, i.e. MyWpfApp.Package.
-      Wap_Project_Path: NitroStudio2X.Package\NitroStudio2X.Package.wapproj                   # Replace with the path to your Wap project, i.e. MyWpf.App.Package\MyWpfApp.Package.wapproj.
+      EtoTest_Project_Path: Nitro Studio 2X - Eto\Nitro Studio 2X - Eto.csproj                 # Replace with the path to your test project, i.e. MyWpfApp.Tests\MyWpfApp.Tests.csproj.
+      # Wap_Project_Directory: NitroStudio2X.Package    # Replace with the Wap project directory relative to the solution, i.e. MyWpfApp.Package.
+      # Wap_Project_Path: NitroStudio2X.Package\NitroStudio2X.Package.wapproj                   # Replace with the path to your Wap project, i.e. MyWpf.App.Package\MyWpfApp.Package.wapproj.
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         fetch-depth: 0
 
@@ -75,13 +75,13 @@ jobs:
     
     # Install the .NET Core workload
     - name: Install .NET Core
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: 8.0.x
+        dotnet-version: 10.0.x
 
     # Add  MSBuild to the PATH: https://github.com/microsoft/setup-msbuild
     - name: Setup MSBuild.exe
-      uses: microsoft/setup-msbuild@v2
+      uses: microsoft/setup-msbuild@v3
 
     # Execute all unit tests in the solution
     - name: Execute unit tests
@@ -117,9 +117,15 @@ jobs:
     - name: Build Artifact for WinForms Windows (x64)
       run: dotnet build "${{ env.Test_Project_Path }}" --configuration Debug --os win --self-contained true
     
+    - name: Build Artifact for Eto Windows (x64)
+      run: dotnet build "${{ env.EtoTest_Project_Path }}" --configuration Debug --os win --self-contained true
+
+    - name: Build Artifact for Eto Linux (x64)
+      run: dotnet build "${{ env.EtoTest_Project_Path }}" --configuration Debug --os linux --self-contained true
+
     # Upload the MSIX package: https://github.com/marketplace/actions/upload-a-build-artifact
     - name: Upload build artifacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: Nitro Studio 2X - WinForms (Windows x64)
         path: ${{ env.ProjectOutputPath }}
