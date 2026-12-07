@@ -1,9 +1,12 @@
 using Eto.Drawing;
 using Eto.Forms;
 using GotaSoundIO.IO;
+using NitroFileLoader;
 using NitroStudio2X.Core;
 using System;
 using System.ComponentModel;
+using static System.Net.Mime.MediaTypeNames;
+using Application = Eto.Forms.Application;
 
 namespace NitroStudio2X.Dialogs.Editors
 {
@@ -74,25 +77,37 @@ namespace NitroStudio2X.Dialogs.Editors
         public bool WritingInfo;
 
         public Configuration c = new Configuration();
+
+        // Form Controls
+        public TreeGridView tree = new TreeGridView();
+        public TreeGridItemCollection tree_items = new TreeGridItemCollection();
+        public Command OpenFileBtn = new Command();
+        public Command TestPlayBtn = new Command();
+
+        public abstract void Init();
+
         public EditorBase()
-		{
-			Title = "My Eto Form";
-            Icon = new Icon("Resources\\icon.ico");
-			MinimumSize = new Size(200, 200);
+        {
+            Init();
+            // Initialize Data
+            Title = "Nitro Studio 2X";
+            Icon = new Icon("Resources/icon.ico");
+            MinimumSize = new Size(640, 480);
 
-			Content = new StackLayout
-			{
-				Padding = 10,
-				Items =
-				{
-					"Hello World!",
-					// add more controls here
-				}
-			};
+            OpenFileBtn.MenuText = "Open";
+            OpenFileBtn.Executed += OpenFileBtn_Executed;
 
-			// create a few commands that can be used for the menu and toolbar
-			var clickMe = new Command { MenuText = "Click Me!", ToolBarText = "Click Me!" };
-			clickMe.Executed += (sender, e) => MessageBox.Show(this, "I was clicked!");
+            GridColumn c = new GridColumn();
+            // c.HeaderText = "Test";
+            c.DataCell = new TextBoxCell(0);
+            tree.Columns.Add(c);
+
+            TreeGridItem i = new TreeGridItem();
+            i.Values = new string[] { "Test Item", "Test 2" };
+            tree_items.Add(i);
+            tree.DataStore = tree_items;
+
+            Content = tree;
 
 			var quitCommand = new Command { MenuText = "Quit", Shortcut = Application.Instance.CommonModifier | Keys.Q };
 			quitCommand.Executed += (sender, e) => Application.Instance.Quit();
@@ -106,7 +121,8 @@ namespace NitroStudio2X.Dialogs.Editors
 				Items =
 				{
 					// File submenu
-					new SubMenuItem { Text = "&File", Items = { clickMe } },
+					new SubMenuItem { Text = "&File", Items = { OpenFileBtn } },
+                    new SubMenuItem { Text = "&Tests", Items = { TestPlayBtn } },
 					// new SubMenuItem { Text = "&Edit", Items = { /* commands/items */ } },
 					// new SubMenuItem { Text = "&View", Items = { /* commands/items */ } },
 				},
@@ -118,11 +134,37 @@ namespace NitroStudio2X.Dialogs.Editors
 				QuitItem = quitCommand,
 				AboutItem = aboutCommand
 			};
-
-			// create toolbar
-			ToolBar = new ToolBar { Items = { clickMe } };
 		}
-	}
+
+        private void OpenFileBtn_Executed(object? sender, EventArgs e)
+        {
+            OpenFileDialog o = new OpenFileDialog();
+            o.Filters.Add(new FileFilter("Sound Archive", new string[] { "*.sdat" }));
+            o.Title = "Open Sound Archive";
+            DialogResult r = o.ShowDialog(this);
+            if(r == DialogResult.Ok)
+            {
+                //Set value.
+                File = (IOFile)Activator.CreateInstance(typeof(SoundArchive));
+                ExtFile = null;
+                FilePath = o.FileName;
+                Title = "Nitro Studio 2X" + " - " + o.FileName;
+                FileOpen = true;
+                FileChanged = false;
+
+                //Read data.
+                File.Read(o.FileName);
+
+                //Update.
+                UpdateNodes();
+                DoInfoStuff();
+            }
+        }
+
+        public abstract void DoInfoStuff();
+
+        public abstract void UpdateNodes();
+    }
     public class AbstractCommunicatorProvider : TypeDescriptionProvider
     {
         public AbstractCommunicatorProvider() : base(TypeDescriptor.GetProvider(typeof(Control)))

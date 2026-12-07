@@ -11,6 +11,7 @@
     <RootNamespace>NitroStudio2X</RootNamespace>
     <AssemblyName>Nitro Studio 2X</AssemblyName>
     <Nullable>enable</Nullable>
+    <OutputType>Exe</OutputType>
 
   </PropertyGroup>
 

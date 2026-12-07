@@ -122,17 +122,22 @@ namespace NitroStudio2X.Core
 
         public void WriteConfig()
         {
-            if (!Directory.Exists(GetConfigPath().Replace("\\config.ini", "")))
+            try
             {
-                Directory.CreateDirectory(GetConfigPath().Replace("\\config.ini", ""));
-            }
-            using (StreamWriter w = new StreamWriter(GetConfigPath()))
-            {
-                w.WriteLine("[NitroStudio2]");
-                foreach (var s in Settings.Keys)
+                if (!Directory.Exists(GetConfigPath().Replace("\\config.ini", "")))
                 {
-                    w.WriteLine(s + " = " + Settings[s]);
+                    Directory.CreateDirectory(GetConfigPath().Replace("\\config.ini", ""));
                 }
+                using (StreamWriter w = new StreamWriter(GetConfigPath()))
+                {
+                    w.WriteLine("[NitroStudio2]");
+                    foreach (var s in Settings.Keys)
+                    {
+                        w.WriteLine(s + " = " + Settings[s]);
+                    }
+                }
+            } catch (UnauthorizedAccessException e) {
+                Console.WriteLine("Failed to save Configuration. Nitro Studio 2X will still be able to run, however your configuration will NOT save.");
             }
         }
 
