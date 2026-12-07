@@ -77,6 +77,7 @@ namespace NitroStudio2X.Dialogs.Editors
         public EditorBase()
 		{
 			Title = "My Eto Form";
+            Icon = new Icon("Resources\\icon.ico");
 			MinimumSize = new Size(200, 200);
 
 			Content = new StackLayout
