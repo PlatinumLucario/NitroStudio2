@@ -116,12 +116,6 @@ jobs:
     # Publish for Artifacting
     - name: Build Artifact for WinForms Windows (x64)
       run: dotnet build "${{ env.Test_Project_Path }}" --configuration Debug --os win --self-contained true
-
-    - name: Build Artifact for Eto Windows (x64)
-      run: dotnet build "${{ env.EtoTest_Project_Path }}" --configuration Debug --os win --self-contained true
-
-    - name: Build Artifact for Eto Linux (x64)
-      run: dotnet build "${{ env.EtoTest_Project_Path }}" --configuration Debug --os linux --self-contained true
     
     # Upload the MSIX package: https://github.com/marketplace/actions/upload-a-build-artifact
     - name: Upload build artifacts
