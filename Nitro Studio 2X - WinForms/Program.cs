@@ -25,38 +25,33 @@ namespace NitroStudio2 {
         /// </summary>
         public static string NitroPath = Application.StartupPath;
 
-        /// <summary>
-        /// The main entry point for the application.
-        /// </summary>
-        [STAThread]
-        static async Task Main(string[] args) {
-            
-            //Start.
-            Application.EnableVisualStyles();
-            Application.SetHighDpiMode(HighDpiMode.SystemAware);
-            Application.SetCompatibleTextRenderingDefault(false);
-
-            for(int i = 0; i < 5; i++)
+        static async Task CheckUpdates()
+        {
+            for (int i = 0; i < 5; i++)
             {
                 Keyboard k = new Keyboard();
-                if(k.CtrlKeyDown)
+                if (k.CtrlKeyDown)
                 {
                     DialogResult r = MessageBox.Show("CTRL was held. Do you wish to reset your User Configuration?", "Reset Configuration", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                    if(r == DialogResult.Yes)
+                    if (r == DialogResult.Yes)
                     {
                         File.Delete(Configuration.GetConfigPath());
+                    } else
+                    {
+                        break;
                     }
                 }
-                Thread.Sleep(200);
+                Thread.Sleep(100);
             }
 
-            if(!Global.c.Settings.ContainsKey("checkForUpdates"))
+            if (!Global.c.Settings.ContainsKey("checkForUpdates"))
             {
                 DialogResult r2 = MessageBox.Show("Would you like Nitro Studio 2X to automatically check for updates for you?", "Check for Updates?", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                 if (r2 == DialogResult.Yes)
                 {
                     Global.c.Settings["checkForUpdates"] = "true";
-                } else
+                }
+                else
                 {
                     Global.c.Settings["checkForUpdates"] = "false";
                 }
@@ -79,6 +74,21 @@ namespace NitroStudio2 {
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// The main entry point for the application.
+        /// </summary>
+        [STAThread]
+        static void Main(string[] args) {
+            
+            //Start.
+            Application.EnableVisualStyles();
+            Application.SetHighDpiMode(HighDpiMode.SystemAware);
+            Application.SetCompatibleTextRenderingDefault(false);
+
+            CheckUpdates();
+            CheckUpdates().Wait();
 
             try
             {
