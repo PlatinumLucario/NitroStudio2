@@ -29,55 +29,55 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AboutWindow));
-            label1 = new System.Windows.Forms.Label();
-            textBox1 = new System.Windows.Forms.TextBox();
+            label1 = new Label();
+            textBox1 = new TextBox();
             SuspendLayout();
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 21.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            label1.Location = new System.Drawing.Point(102, 9);
+            label1.BackColor = SystemColors.ActiveCaption;
+            label1.Font = new Font("Microsoft Sans Serif", 21.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label1.Location = new Point(102, 9);
             label1.Name = "label1";
-            label1.Size = new System.Drawing.Size(90, 33);
+            label1.Size = new Size(90, 33);
             label1.TabIndex = 1;
             label1.Text = "About";
             label1.Click += label1_Click;
             // 
             // textBox1
             // 
-            textBox1.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-            textBox1.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            textBox1.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            textBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            textBox1.BackColor = SystemColors.ActiveCaption;
+            textBox1.BorderStyle = BorderStyle.None;
             textBox1.Enabled = false;
-            textBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            textBox1.Location = new System.Drawing.Point(-1, 45);
+            textBox1.Font = new Font("Microsoft Sans Serif", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            textBox1.Location = new Point(-1, 45);
             textBox1.Multiline = true;
             textBox1.Name = "textBox1";
             textBox1.ReadOnly = true;
-            textBox1.RightToLeft = System.Windows.Forms.RightToLeft.No;
-            textBox1.Size = new System.Drawing.Size(286, 357);
+            textBox1.RightToLeft = RightToLeft.No;
+            textBox1.Size = new Size(286, 357);
             textBox1.TabIndex = 2;
             textBox1.Text = resources.GetString("textBox1.Text");
-            textBox1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            textBox1.TextAlign = HorizontalAlignment.Center;
             textBox1.TextChanged += textBox1_TextChanged;
             // 
             // AboutWindow
             // 
-            AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            AutoValidate = System.Windows.Forms.AutoValidate.Disable;
-            BackColor = System.Drawing.SystemColors.ActiveCaption;
-            ClientSize = new System.Drawing.Size(284, 411);
+            AutoScaleMode = AutoScaleMode.None;
+            AutoValidate = AutoValidate.Disable;
+            BackColor = SystemColors.ActiveCaption;
+            ClientSize = new Size(284, 411);
             Controls.Add(textBox1);
             Controls.Add(label1);
-            FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            Icon = (System.Drawing.Icon)resources.GetObject("$this.Icon");
-            ImeMode = System.Windows.Forms.ImeMode.Disable;
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            Icon = (Icon)resources.GetObject("$this.Icon");
+            ImeMode = ImeMode.Disable;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "AboutWindow";
-            StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            StartPosition = FormStartPosition.CenterParent;
             Text = "About Nitro Studio 2";
             Load += AboutWindow_Load;
             ResumeLayout(false);

@@ -13,6 +13,9 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using NitroStudio2X.Core;
 using System.Xml;
+using Microsoft.VisualBasic.Devices;
+using System.Net;
+using System.Runtime.CompilerServices;
 
 namespace NitroStudio2 {
     static class Program {
@@ -26,12 +29,56 @@ namespace NitroStudio2 {
         /// The main entry point for the application.
         /// </summary>
         [STAThread]
-        static void Main(string[] args) {
+        static async Task Main(string[] args) {
             
             //Start.
             Application.EnableVisualStyles();
             Application.SetHighDpiMode(HighDpiMode.SystemAware);
             Application.SetCompatibleTextRenderingDefault(false);
+
+            for(int i = 0; i < 5; i++)
+            {
+                Keyboard k = new Keyboard();
+                if(k.CtrlKeyDown)
+                {
+                    DialogResult r = MessageBox.Show("CTRL was held. Do you wish to reset your User Configuration?", "Reset Configuration", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                    if(r == DialogResult.Yes)
+                    {
+                        File.Delete(Configuration.GetConfigPath());
+                    }
+                }
+                Thread.Sleep(200);
+            }
+
+            if(!Global.c.Settings.ContainsKey("checkForUpdates"))
+            {
+                DialogResult r2 = MessageBox.Show("Would you like Nitro Studio 2X to automatically check for updates for you?", "Check for Updates?", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (r2 == DialogResult.Yes)
+                {
+                    Global.c.Settings["checkForUpdates"] = "true";
+                } else
+                {
+                    Global.c.Settings["checkForUpdates"] = "false";
+                }
+                Global.c.WriteConfig();
+            }
+
+            if (Global.c.Settings["checkForUpdates"] == "true")
+            {
+                HttpClient c = new HttpClient();
+                using HttpResponseMessage r = await c.GetAsync("http://nitrostudio2x.github.io/versions.inf");
+                r.EnsureSuccessStatusCode();
+                string response = await r.Content.ReadAsStringAsync();
+                if (response.Split("\n").First() != Global.version && !Global.version.Contains("beta"))
+                {
+                    DialogResult r2 = MessageBox.Show("A new version of Nitro Studio 2X - " + response.Split("\n").First() + " - is out now. Would you like to visit the GitHub to get the latest version?\n\nYou can turn this message off at any time in Settings.", "Update Avalible", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                    if (r2 == DialogResult.Yes)
+                    {
+                        Process p = new Process();
+                        Process.Start(new ProcessStartInfo { FileName = "https://github.com/NitroStudio2X/NitroStudio2X/releases/latest", UseShellExecute = true });
+                    }
+                }
+            }
 
             try
             {
@@ -94,7 +141,7 @@ namespace NitroStudio2 {
                 {
                     Process p = new Process();
                     p.StartInfo.UseShellExecute = true;
-                    p.StartInfo.FileName = "https://github.com/PokeAlia/NitroStudio2X/issues/new?labels=bug&title=" + e.GetType().Name + "+occurred+in+" + e.Source + "&body=" + e.Message;
+                    p.StartInfo.FileName = "https://github.com/NitroStudio2X/NitroStudio2X/issues/new?labels=bug&title=" + e.GetType().Name + "+occurred+in+" + e.Source + "&body=" + e.Message;
                     p.Start();
                 }
             }

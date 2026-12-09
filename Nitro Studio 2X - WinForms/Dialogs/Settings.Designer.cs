@@ -32,7 +32,7 @@
             btnApply = new Button();
             btnOk = new Button();
             tabControl1 = new TabControl();
-            saSettings = new TabPage();
+            genSettings = new TabPage();
             writeNames = new CheckBox();
             sdSettings = new TabPage();
             label1 = new Label();
@@ -52,13 +52,18 @@
             comboExport = new ComboBox();
             lExportTool = new Label();
             comboImport = new ComboBox();
+            groupBox2 = new GroupBox();
+            groupBox3 = new GroupBox();
+            checkForUpdatesBtn = new CheckBox();
             tabControl1.SuspendLayout();
-            saSettings.SuspendLayout();
+            genSettings.SuspendLayout();
             sdSettings.SuspendLayout();
             inSettings.SuspendLayout();
             cvSettings.SuspendLayout();
             groupBox1.SuspendLayout();
             seqGroup.SuspendLayout();
+            groupBox2.SuspendLayout();
+            groupBox3.SuspendLayout();
             SuspendLayout();
             // 
             // btnCancel
@@ -98,7 +103,7 @@
             // 
             // tabControl1
             // 
-            tabControl1.Controls.Add(saSettings);
+            tabControl1.Controls.Add(genSettings);
             tabControl1.Controls.Add(sdSettings);
             tabControl1.Controls.Add(inSettings);
             tabControl1.Controls.Add(cvSettings);
@@ -110,24 +115,25 @@
             tabControl1.Size = new Size(455, 369);
             tabControl1.TabIndex = 9;
             // 
-            // saSettings
+            // genSettings
             // 
-            saSettings.Controls.Add(writeNames);
-            saSettings.Location = new Point(4, 24);
-            saSettings.Margin = new Padding(4, 3, 4, 3);
-            saSettings.Name = "saSettings";
-            saSettings.Padding = new Padding(4, 3, 4, 3);
-            saSettings.Size = new Size(447, 341);
-            saSettings.TabIndex = 0;
-            saSettings.Text = "Archive Settings";
-            saSettings.UseVisualStyleBackColor = true;
+            genSettings.Controls.Add(groupBox3);
+            genSettings.Controls.Add(groupBox2);
+            genSettings.Location = new Point(4, 24);
+            genSettings.Margin = new Padding(4, 3, 4, 3);
+            genSettings.Name = "genSettings";
+            genSettings.Padding = new Padding(4, 3, 4, 3);
+            genSettings.Size = new Size(447, 341);
+            genSettings.TabIndex = 0;
+            genSettings.Text = "General Settings";
+            genSettings.UseVisualStyleBackColor = true;
             // 
             // writeNames
             // 
             writeNames.AutoSize = true;
             writeNames.Checked = true;
             writeNames.CheckState = CheckState.Checked;
-            writeNames.Location = new Point(7, 7);
+            writeNames.Location = new Point(7, 22);
             writeNames.Margin = new Padding(4, 3, 4, 3);
             writeNames.Name = "writeNames";
             writeNames.Size = new Size(139, 19);
@@ -338,6 +344,40 @@
             comboImport.Size = new Size(314, 23);
             comboImport.TabIndex = 11;
             // 
+            // groupBox2
+            // 
+            groupBox2.Controls.Add(writeNames);
+            groupBox2.Location = new Point(7, 6);
+            groupBox2.Name = "groupBox2";
+            groupBox2.Size = new Size(432, 47);
+            groupBox2.TabIndex = 7;
+            groupBox2.TabStop = false;
+            groupBox2.Text = "Archive Settings";
+            // 
+            // groupBox3
+            // 
+            groupBox3.Controls.Add(checkForUpdatesBtn);
+            groupBox3.Location = new Point(7, 59);
+            groupBox3.Name = "groupBox3";
+            groupBox3.Size = new Size(432, 52);
+            groupBox3.TabIndex = 8;
+            groupBox3.TabStop = false;
+            groupBox3.Text = "Update Settings";
+            // 
+            // checkForUpdatesBtn
+            // 
+            checkForUpdatesBtn.AutoSize = true;
+            checkForUpdatesBtn.Checked = true;
+            checkForUpdatesBtn.CheckState = CheckState.Checked;
+            checkForUpdatesBtn.Location = new Point(7, 22);
+            checkForUpdatesBtn.Margin = new Padding(4, 3, 4, 3);
+            checkForUpdatesBtn.Name = "checkForUpdatesBtn";
+            checkForUpdatesBtn.Size = new Size(205, 19);
+            checkForUpdatesBtn.TabIndex = 7;
+            checkForUpdatesBtn.Text = "Automatically Check for Updates?";
+            checkForUpdatesBtn.UseVisualStyleBackColor = true;
+            checkForUpdatesBtn.CheckedChanged += checkForUpdatesBtn_CheckedChanged;
+            // 
             // Settings
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -355,8 +395,7 @@
             Text = "Settings";
             Load += Settings_Load;
             tabControl1.ResumeLayout(false);
-            saSettings.ResumeLayout(false);
-            saSettings.PerformLayout();
+            genSettings.ResumeLayout(false);
             sdSettings.ResumeLayout(false);
             sdSettings.PerformLayout();
             inSettings.ResumeLayout(false);
@@ -366,6 +405,10 @@
             groupBox1.PerformLayout();
             seqGroup.ResumeLayout(false);
             seqGroup.PerformLayout();
+            groupBox2.ResumeLayout(false);
+            groupBox2.PerformLayout();
+            groupBox3.ResumeLayout(false);
+            groupBox3.PerformLayout();
             ResumeLayout(false);
 
         }
@@ -385,7 +428,7 @@
         private System.Windows.Forms.Label lHeapsizes;
         private System.Windows.Forms.CheckBox virtualPiano;
         private TabPage cvSettings;
-        private TabPage saSettings;
+        private TabPage genSettings;
         private CheckBox writeNames;
         private ComboBox comboExport;
         private Label lImportTool;
@@ -395,5 +438,8 @@
         private Label label2;
         private ComboBox comboEncoding;
         private GroupBox seqGroup;
+        private GroupBox groupBox2;
+        private GroupBox groupBox3;
+        private CheckBox checkForUpdatesBtn;
     }
 }

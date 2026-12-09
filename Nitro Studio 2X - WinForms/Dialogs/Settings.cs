@@ -48,6 +48,7 @@ namespace NitroStudio2
             Global.c.Settings["exportTool"] = comboExport.Text.Replace(" ", "");
             Global.c.Settings["pcmImportFormat"] = comboEncoding.Text.Replace("IMA-", "").ToLower();
             Global.c.Settings["writeNames"] = writeNames.Checked.ToString();
+            Global.c.Settings["checkForUpdates"] = checkForUpdatesBtn.Checked.ToString();
 
             Global.c.Settings["inputMidiDevice"] = cbMidiInput.SelectedIndex.ToString();
             Global.c.Settings["outputWaveDevice"] = devices[cbWaveOutput.SelectedIndex];
@@ -98,6 +99,7 @@ namespace NitroStudio2
 
             writeNames.Checked = bool.Parse(config.Settings["writeNames"]);
             virtualPiano.Checked = bool.Parse(config.Settings["showVirtualPiano"]);
+            checkForUpdatesBtn.Checked = bool.Parse(config.Settings["checkForUpdates"]);
             switch (config.Settings["importTool"])
             {
                 case "NitroStudio":
@@ -210,6 +212,12 @@ namespace NitroStudio2
         }
 
         private void comboEncoding_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            btnOk.Enabled = false;
+            btnApply.Enabled = true;
+        }
+
+        private void checkForUpdatesBtn_CheckedChanged(object sender, EventArgs e)
         {
             btnOk.Enabled = false;
             btnApply.Enabled = true;
