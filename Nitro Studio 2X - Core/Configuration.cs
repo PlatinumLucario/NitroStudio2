@@ -10,7 +10,6 @@ namespace NitroStudio2X.Core
     public static class Global
     {
         public static string version = "27.01";
-        public static bool IsPrototype = true;
         public static Configuration c = new Configuration();
     }
     public class Configuration
