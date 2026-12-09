@@ -1,24 +1,13 @@
-﻿using GotaSoundBank.DLS;
-using GotaSoundBank.SF2;
-using GotaSoundIO.Sound;
-using NitroFileLoader;
-using NitroStudio2.Dialogs;
-using NitroStudio2.Dialogs.Editors;
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using NitroStudio2X.Core;
-using System.Xml;
+﻿using GotaSoundIO.Sound;
 using Microsoft.VisualBasic.Devices;
-using System.Net;
-using System.Runtime.CompilerServices;
+using NitroStudio2.Dialogs.Editors;
+using NitroStudio2X.Core;
+using System.Diagnostics;
 
-namespace NitroStudio2 {
-    static class Program {
+namespace NitroStudio2
+{
+    static class Program
+    {
 
         /// <summary>
         /// Path.
@@ -27,21 +16,14 @@ namespace NitroStudio2 {
 
         static async Task CheckUpdates()
         {
-            for (int i = 0; i < 5; i++)
+            Keyboard k = new Keyboard();
+            if (k.CtrlKeyDown)
             {
-                Keyboard k = new Keyboard();
-                if (k.CtrlKeyDown)
+                DialogResult r = MessageBox.Show("CTRL was held. Do you wish to reset your User Configuration?", "Reset Configuration", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (r == DialogResult.Yes)
                 {
-                    DialogResult r = MessageBox.Show("CTRL was held. Do you wish to reset your User Configuration?", "Reset Configuration", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                    if (r == DialogResult.Yes)
-                    {
-                        File.Delete(Configuration.GetConfigPath());
-                    } else
-                    {
-                        break;
-                    }
+                    File.Delete(Configuration.GetConfigPath());
                 }
-                Thread.Sleep(100);
             }
 
             if (!Global.c.Settings.ContainsKey("checkForUpdates"))
@@ -80,8 +62,9 @@ namespace NitroStudio2 {
         /// The main entry point for the application.
         /// </summary>
         [STAThread]
-        static void Main(string[] args) {
-            
+        static void Main(string[] args)
+        {
+
             //Start.
             Application.EnableVisualStyles();
             Application.SetHighDpiMode(HighDpiMode.SystemAware);
