@@ -57,7 +57,7 @@
             textBox1.Name = "textBox1";
             textBox1.ReadOnly = true;
             textBox1.RightToLeft = RightToLeft.No;
-            textBox1.Size = new Size(286, 357);
+            textBox1.Size = new Size(286, 382);
             textBox1.TabIndex = 2;
             textBox1.Text = resources.GetString("textBox1.Text");
             textBox1.TextAlign = HorizontalAlignment.Center;
@@ -68,7 +68,7 @@
             AutoScaleMode = AutoScaleMode.None;
             AutoValidate = AutoValidate.Disable;
             BackColor = SystemColors.ActiveCaption;
-            ClientSize = new Size(284, 411);
+            ClientSize = new Size(284, 436);
             Controls.Add(textBox1);
             Controls.Add(label1);
             FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -78,7 +78,7 @@
             MinimizeBox = false;
             Name = "AboutWindow";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "About Nitro Studio 2";
+            Text = "About Nitro Studio 2X";
             Load += AboutWindow_Load;
             ResumeLayout(false);
             PerformLayout();
