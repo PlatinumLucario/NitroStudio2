@@ -120,7 +120,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Melanchall.DryWetMidi" Version="8.0.3" />
-    <PackageReference Include="NAudio" Version="2.4.0" />
+    <PackageReference Include="NAudio" Version="3.3.0" />
     <PackageReference Include="Scintilla5.NET" Version="7.1.1" />
   </ItemGroup>
   <ItemGroup>
