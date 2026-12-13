@@ -110,13 +110,6 @@ namespace NitroStudio2X.Core
             if(reset) {
                 Settings.Clear();
             }
-            /* foreach(string key in ConfigurationDefaults.Defaults.Keys)
-            {
-                if(!Settings.ContainsKey(key))
-                {
-                    Settings.Add(key, ConfigurationDefaults.Defaults[key]);
-                }
-            } */
             WriteConfig();
         }
 
