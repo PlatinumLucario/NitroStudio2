@@ -40,6 +40,7 @@ namespace NitroStudio2
                 Global.c.WriteConfig();
             }
 
+#if !DEBUG
             if (Global.c.Settings["checkForUpdates"] == "true")
             {
                 HttpClient c = new HttpClient();
@@ -56,6 +57,7 @@ namespace NitroStudio2
                     }
                 }
             }
+#endif
         }
 
         /// <summary>
