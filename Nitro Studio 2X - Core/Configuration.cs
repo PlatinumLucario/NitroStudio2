@@ -9,7 +9,7 @@ namespace NitroStudio2X.Core
 {
     public static class Global
     {
-        public static string version = "27.05";
+        public static string version = "27.05-beta1";
         public static Configuration c = new Configuration();
     }
     public class Configuration
