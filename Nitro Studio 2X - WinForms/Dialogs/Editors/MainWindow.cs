@@ -294,11 +294,11 @@ namespace NitroStudio2.Dialogs.Editors
         private void HandleChecks_Tick(object sender, EventArgs e)
         {
             MMDeviceEnumerator MMdevEnum = new MMDeviceEnumerator();
-            if (Mixer.Device.State != DeviceState.Active)
+            if (Mixer.WasapiDevice.State != DeviceState.Active)
             {
                 HandleChecks.Stop();
                 Player.Pause();
-                DialogResult r = MessageBox.Show("The device " + Mixer.Device.DeviceFriendlyName + " is currently disconnected.\n\nWould you like to choose a different device?", "Device Removed", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                DialogResult r = MessageBox.Show("The device " + Mixer.WasapiDevice.DeviceFriendlyName + " is currently disconnected.\n\nWould you like to choose a different device?", "Device Removed", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                 if (r == DialogResult.Yes)
                 {
                     Settings s = new Settings(Config);
