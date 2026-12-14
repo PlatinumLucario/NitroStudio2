@@ -1,9 +1,11 @@
 ﻿using NAudio.CoreAudioApi;
 using NAudio.Midi;
 using NAudio.Wave;
+using NAudio.Wave.Alsa;
 using NitroStudio2X.Core;
 using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 namespace NitroStudio2
@@ -74,11 +76,23 @@ namespace NitroStudio2
 
         private void Settings_Load(object sender, EventArgs e)
         {
-            MMDeviceEnumerator MMdevEnum = new MMDeviceEnumerator();
-            foreach (MMDevice device in MMdevEnum.EnumerateAudioEndPoints(DataFlow.Render, DeviceState.All))
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
             {
-                cbWaveOutput.Items.Add(device.FriendlyName + " (" + device.State + ")");
-                devices.Add(device.ID);
+                MMDeviceEnumerator MMdevEnum = new MMDeviceEnumerator();
+                foreach (MMDevice device in MMdevEnum.EnumerateAudioEndPoints(DataFlow.Render, DeviceState.All))
+                {
+                    cbWaveOutput.Items.Add(device.FriendlyName + " (" + device.State + ")");
+                    devices.Add(device.ID);
+                }
+            }
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
+            {
+                IReadOnlyList<AlsaDeviceInfo> Devices = AlsaDeviceEnumerator.GetPlaybackDevices();
+                foreach (var device in Devices)
+                {
+                    cbWaveOutput.Items.Add(device.Description + " (" + device.Name + ")");
+                    devices.Add(device.Name);
+                }
             }
             if (cbWaveOutput.Items.Count < 1)
             {

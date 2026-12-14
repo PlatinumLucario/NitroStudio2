@@ -14,8 +14,8 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
-using Timer = System.Windows.Forms.Timer;
 using Region = GotaSoundBank.DLS.Region;
+using Timer = System.Windows.Forms.Timer;
 
 namespace NitroStudio2.Dialogs.Editors
 {
@@ -288,6 +288,33 @@ namespace NitroStudio2.Dialogs.Editors
             if (s.DialogResult == DialogResult.OK)
             {
                 ReloadConfig();
+            }
+        }
+
+        public override void batchReplaceInstrumentsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog o = new OpenFileDialog();
+            o.Filter = "Sound Bank|*.sbnk";
+            if (o.ShowDialog() == DialogResult.OK)
+            {
+                Bank b = new Bank();
+                b.Read(o.FileName);
+                foreach (var f in SA.Banks)
+                {
+                    Bank bnk = f.File;
+                    if (bnk.Instruments.Count() >= b.Instruments.Count())
+                    {
+                        int x = 0;
+                        foreach (var i in b.Instruments)
+                        {
+
+                            bnk.Instruments[x] = i;
+                            x++;
+
+                        }
+                    }
+                }
+                MessageBox.Show("Replaced all Instruments");
             }
         }
 

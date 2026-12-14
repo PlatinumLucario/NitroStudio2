@@ -90,7 +90,7 @@ namespace NitroStudio2.Dialogs.Editors
         {
             if (NAudio.Midi.MidiIn.NumberOfDevices > int.Parse(Global.c.Settings["inputMidiDevice"]) + 1)
             {
-                midiIn = new NAudio.Midi.MidiIn(int.Parse(Global.c.Settings["inputMidiDevice"]));
+                // midiIn = new NAudio.Midi.MidiIn(int.Parse(Global.c.Settings["inputMidiDevice"]));
             }
             else
             {
@@ -154,8 +154,8 @@ namespace NitroStudio2.Dialogs.Editors
                     LoadWaveArchives();
                 }
             }
-            midiIn.MessageReceived -= MidiIn_MessageReceived;
-            midiIn.Start();
+            // midiIn.MessageReceived -= MidiIn_MessageReceived;
+            // midiIn.Start();
 
             UpdateNodes();
         }

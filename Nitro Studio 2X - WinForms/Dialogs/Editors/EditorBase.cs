@@ -437,6 +437,7 @@ namespace NitroStudio2.Dialogs.Editors
         private ToolStripSeparator toolStripSeparator2;
         public ToolStripMenuItem viewHeapUsageBtn2;
         private ToolStripMenuItem getHelpToolStripMenuItem;
+        private ToolStripMenuItem batchReplaceInstrumentsToolStripMenuItem;
 
         /// <summary>
         /// Main window.
@@ -647,6 +648,7 @@ namespace NitroStudio2.Dialogs.Editors
             importFileToolStripMenuItem = new ToolStripMenuItem();
             exportFileToolStripMenuItem = new ToolStripMenuItem();
             importFromExternalSDATToolStripMenuItem = new ToolStripMenuItem();
+            batchReplaceInstrumentsToolStripMenuItem = new ToolStripMenuItem();
             toolsToolStripMenuItem = new ToolStripMenuItem();
             sequenceEditorToolStripMenuItem = new ToolStripMenuItem();
             sequenceArchiveEditorToolStripMenuItem = new ToolStripMenuItem();
@@ -1217,7 +1219,7 @@ namespace NitroStudio2.Dialogs.Editors
             // 
             // editToolStripMenuItem
             // 
-            editToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { blankFileToolStripMenuItem, importFileToolStripMenuItem, exportFileToolStripMenuItem, importFromExternalSDATToolStripMenuItem });
+            editToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { blankFileToolStripMenuItem, importFileToolStripMenuItem, exportFileToolStripMenuItem, importFromExternalSDATToolStripMenuItem, batchReplaceInstrumentsToolStripMenuItem });
             editToolStripMenuItem.Name = "editToolStripMenuItem";
             editToolStripMenuItem.Size = new Size(39, 20);
             editToolStripMenuItem.Text = "Edit";
@@ -1253,6 +1255,13 @@ namespace NitroStudio2.Dialogs.Editors
             importFromExternalSDATToolStripMenuItem.Size = new Size(214, 22);
             importFromExternalSDATToolStripMenuItem.Text = "Import from External SDAT";
             importFromExternalSDATToolStripMenuItem.Visible = false;
+            // 
+            // batchReplaceInstrumentsToolStripMenuItem
+            // 
+            batchReplaceInstrumentsToolStripMenuItem.Name = "batchReplaceInstrumentsToolStripMenuItem";
+            batchReplaceInstrumentsToolStripMenuItem.Size = new Size(214, 22);
+            batchReplaceInstrumentsToolStripMenuItem.Text = "Batch Replace Instruments";
+            batchReplaceInstrumentsToolStripMenuItem.Click += batchReplaceInstrumentsToolStripMenuItem_Click;
             // 
             // toolsToolStripMenuItem
             // 
@@ -8020,6 +8029,11 @@ namespace NitroStudio2.Dialogs.Editors
         private void btnExport_Click(object sender, EventArgs e)
         {
             NodeExport();
+        }
+
+        public virtual void batchReplaceInstrumentsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
         }
     }
 

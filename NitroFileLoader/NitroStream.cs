@@ -175,7 +175,7 @@ namespace NitroFileLoader {
         public override void AfterConversion() {
             AlignLoopToBlock((uint)Audio.BlockSamples);
             TrimAfterLoopEnd();
-            LoopEnd = (uint)Audio.NumSamples;
+            LoopEnd = (uint)Audio.NumSamples - 1;
         }
 
     }

@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -11,12 +12,13 @@ namespace NitroStudio2X.Core
     {
         public static string GetDefaultWaveDevice()
         {
-            string deviceId;
-            try {
+            string deviceId = "";
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) { 
                 deviceId = new MMDeviceEnumerator().GetDefaultAudioEndpoint(DataFlow.Render, Role.Console).ID;
             }
-            catch {
-                deviceId = "0";
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
+            {
+                deviceId = "default";
             }
             return deviceId;
         }
