@@ -57,7 +57,7 @@ jobs:
 
     env:
       Solution_Name: Nitro Studio 2.sln                        # Replace with your solution name, i.e. MyWpfApp.sln.
-      ProjectOutputPath: Nitro Studio 2X - WinForms\bin\Debug\net9.0-windows
+      ProjectOutputPath: Nitro Studio 2X - WinForms\bin\Debug\net10.0-windows
       Test_Project_Path: Nitro Studio 2X - WinForms\Nitro Studio 2X - WinForms.csproj                 # Replace with the path to your test project, i.e. MyWpfApp.Tests\MyWpfApp.Tests.csproj.
       EtoTest_Project_Path: Nitro Studio 2X - Eto\Nitro Studio 2X - Eto.csproj                 # Replace with the path to your test project, i.e. MyWpfApp.Tests\MyWpfApp.Tests.csproj.
       # Wap_Project_Directory: NitroStudio2X.Package    # Replace with the Wap project directory relative to the solution, i.e. MyWpfApp.Package.
