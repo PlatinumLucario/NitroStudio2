@@ -91,7 +91,7 @@ namespace NitroStudio2X.Dialogs.Editors
             Init();
             // Initialize Data
             Title = "Nitro Studio 2X";
-            Icon = new Icon("Resources/icon.ico");
+            Icon = new Icon("../Nitro Studio 2X - Core/Resources/icon.ico");
             MinimumSize = new Size(640, 480);
 
             OpenFileBtn.MenuText = "Open";
