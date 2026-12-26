@@ -1,7 +1,7 @@
 ---
 name: Bug report
 about: Create a report to help us improve
-title: ''
+title: "[BUG]"
 labels: bug
 assignees: ravenPenfold
 type: Bug
@@ -26,8 +26,8 @@ If applicable, add screenshots to help explain your problem.
 
 **Desktop (please complete the following information):**
  - OS: [e.g. iOS]
- - Nitro Studio Version [e.g. 26.10]
-
+ - Nitro Studio Version [e.g. 27.01]
+- Which version of Nitro Studio are you running (WinForms or Eto)
 
 **Additional context**
 Add any other context about the problem here.
