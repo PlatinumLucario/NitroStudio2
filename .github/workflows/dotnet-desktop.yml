@@ -40,9 +40,9 @@ name: .NET Core Desktop
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "workflow-changes" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "workflow-changes" ]
 
 jobs:
 
