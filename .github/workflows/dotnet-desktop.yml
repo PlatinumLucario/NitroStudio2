@@ -46,7 +46,7 @@ on:
 
 jobs:
 
-  build:
+  build-windows:
 
     strategy:
       matrix:
@@ -129,3 +129,54 @@ jobs:
       with:
         name: Nitro Studio 2X - WinForms (Windows x64)
         path: ${{ env.ProjectOutputPath }}
+
+  build-linux:
+
+    strategy:
+      matrix:
+        configuration: [Debug]
+
+    runs-on: ubuntu-latest  # For a list of available runner types, refer to
+                             # https://help.github.com/en/actions/reference/workflow-syntax-for-github-actions#jobsjob_idruns-on
+
+    env:
+      Solution_Name: Nitro Studio 2.sln                        # Replace with your solution name, i.e. MyWpfApp.sln.
+      EtoProjectOutputPath: Nitro Studio 2X - Eto\bin\Debug\net10.0
+      EtoTest_Project_Path: Nitro Studio 2X - Eto\Nitro Studio 2X - Eto.csproj                 # Replace with the path to your test project, i.e. MyWpfApp.Tests\MyWpfApp.Tests.csproj.
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+
+    # Initialize the submodules of dependencies
+    - name: Initalize dependency submodules
+      run: git submodule update --init --recursive 
+    
+    # Install the .NET Core workload
+    - name: Install .NET Core
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: 10.0.x
+
+    # Execute all unit tests in the solution
+    - name: Execute unit tests
+      run: dotnet test
+
+    # Restore the application to populate the obj folder with RuntimeIdentifiers
+    - name: Restore the application
+      run: msbuild $env:Solution_Name /t:Restore /p:Configuration=$env:Configuration
+      env:
+        Configuration: ${{ matrix.configuration }}
+
+    # Publish for Artifacting
+    - name: Build Artifact for Eto Linux (x64)
+      run: dotnet build "${{ env.EtoTest_Project_Path }}" --configuration Debug --os linux --self-contained true
+
+    # Upload the MSIX package: https://github.com/marketplace/actions/upload-a-build-artifact
+    - name: Upload build artifacts
+      uses: actions/upload-artifact@v7
+      with:
+        name: Nitro Studio 2X - Eto (Linux x64)
+        path: ${{ env.EtoProjectOutputPath }}
